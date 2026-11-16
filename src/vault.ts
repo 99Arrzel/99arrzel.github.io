@@ -19,6 +19,11 @@ export const VAULT_TOPICS = {
 		blurb: 'SaaS, startups, products, and ideas for making companies.',
 		icon: '🚀',
 	},
+	harness: {
+		name: 'Harness',
+		blurb: 'My AI coding setup: the harness, the agents, the skills and the rules around them.',
+		icon: '🧰',
+	},
 	takes: {
 		name: 'Takes',
 		blurb: 'Opinions and hot takes on tools, code, and the industry.',
@@ -42,6 +47,7 @@ export type VaultTopicId = keyof typeof VAULT_TOPICS;
 export const VAULT_TOPIC_ORDER = [
 	'engineering',
 	'building',
+	'harness',
 	'takes',
 	'life',
 	'learning',

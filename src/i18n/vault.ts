@@ -42,6 +42,10 @@ export const vault: Record<Lang, VaultCopy> = {
 				name: 'Building',
 				blurb: 'SaaS, startups, products, and ideas for making companies.',
 			},
+			harness: {
+				name: 'Harness',
+				blurb: 'My AI coding setup: the harness, the agents, the skills and the rules around them.',
+			},
 			takes: {
 				name: 'Takes',
 				blurb: 'Opinions and hot takes on tools, code, and the industry.',
@@ -74,6 +78,10 @@ export const vault: Record<Lang, VaultCopy> = {
 			building: {
 				name: 'Construir',
 				blurb: 'SaaS, startups, productos e ideas para armar empresas.',
+			},
+			harness: {
+				name: 'Harness',
+				blurb: 'Mi setup para programar con IA: el harness, los agentes, las skills y las reglas alrededor.',
 			},
 			takes: {
 				name: 'Opiniones',
