@@ -181,6 +181,34 @@ SELECT id FROM jobs
 					},
 				],
 			},
+			{
+				company: 'Howdy',
+				role: 'Technical interview',
+				date: 'Nov 2026',
+				questions: [
+					{
+						id: 'recursive-average',
+						title: 'Recursion and Big O',
+						prompt: 'What does this recursive function do, and what is its Big O?',
+						slip: "I said I didn't know what it was for and that it looked like O(n²). I saw recursion and reached for \"quadratic\" without counting anything — and I never traced it, which would have shown me in ten seconds that [1, 2, 3] returns 2: the mean. One call per level, constant work per call: O(n). The honest root cause is rust. I'd spent months letting AI write the code and hadn't read a function by hand in a while, and reading code cold under pressure is exactly the muscle that goes first. The fix is the boring method: trace a small input out loud, count the calls, look at the work per call, multiply.",
+						answer:
+							"It computes the arithmetic mean, recursively. Each call adds arr[i] to whatever the call on the rest of the array returns. The base case (i === n - 1) returns the last element as-is, the calls in between only add, and only the outermost call (i === 0) divides the total by n — that lone division is the bit planted to throw you off. Trace [1, 2, 3] and it returns 2. Time is O(n): there's exactly one recursive call per level and each one advances i by one, so it's a chain of n calls, not a tree, and each call does constant work — a comparison, an addition, at most one division. T(n) = T(n−1) + O(1) = O(n). It would only be O(n²) if every call did O(n) work of its own — a loop over the array, or recursing on a copy (arr.slice(1)) instead of passing an index: T(n) = T(n−1) + O(n). Space is O(n) as well, for the n stack frames alive at the deepest point; a plain loop does it in O(1). One edge case: with an empty array the base case never fires, so the recursion runs past the end until the stack overflows — guard n === 0.",
+						snippet: `function f(arr, i, n) {
+  if (i === n - 1) return arr[i];        // base case: last element
+  const sum = arr[i] + f(arr, i + 1, n); // one recursive call per level
+  return i === 0 ? sum / n : sum;        // divide only at the top
+}
+
+f([1, 2, 3], 0, 3);
+// f(_, 2, 3) → 3
+// f(_, 1, 3) → 2 + 3 = 5
+// f(_, 0, 3) → (1 + 5) / 3 = 2   ← the mean
+// n calls × O(1) each → O(n) time, O(n) stack`,
+						topic: 'Algorithms',
+						tags: ['Recursion', 'Big O', 'Complexity', 'Tracing'],
+					},
+				],
+			},
 		],
 	},
 	es: {
@@ -312,6 +340,34 @@ SELECT id FROM jobs
 						snippetLang: 'sql',
 						topic: 'Bases de datos',
 						tags: ['Postgres', 'Bloqueos', 'MVCC', 'Transacciones'],
+					},
+				],
+			},
+			{
+				company: 'Howdy',
+				role: 'Entrevista técnica',
+				date: 'Nov 2026',
+				questions: [
+					{
+						id: 'recursive-average',
+						title: 'Recursión y Big O',
+						prompt: '¿Qué hace esta función recursiva y cuál es su Big O?',
+						slip: 'Dije que no sabía para qué era y que parecía O(n²). Vi recursión y tiré "cuadrático" sin contar nada — y nunca hice la traza, que en diez segundos me mostraba que [1, 2, 3] devuelve 2: el promedio. Una llamada por nivel, trabajo constante por llamada: O(n). La causa honesta es la falta de práctica. Venía de meses dejando que la IA escribiera el código, sin leer una función a mano, y leer código en frío bajo presión es justo el músculo que se oxida primero. El arreglo es el método aburrido: hacer la traza con una entrada chica en voz alta, contar las llamadas, mirar el trabajo por llamada, multiplicar.',
+						answer:
+							'Calcula el promedio (media aritmética) de forma recursiva. Cada llamada suma arr[i] con lo que devuelve la llamada sobre el resto del arreglo. El caso base (i === n - 1) devuelve el último elemento tal cual, las llamadas intermedias solo suman, y únicamente la llamada inicial (i === 0) divide el total entre n — esa división suelta está justamente para despistar. Hacé la traza con [1, 2, 3] y devuelve 2. El tiempo es O(n): hay exactamente una llamada recursiva por nivel y cada una avanza i en 1, así que es una cadena de n llamadas, no un árbol, y cada llamada hace trabajo constante — una comparación, una suma, como mucho una división. T(n) = T(n−1) + O(1) = O(n). Solo sería O(n²) si cada llamada hiciera trabajo O(n) propio — un loop sobre el arreglo, o recursar sobre una copia (arr.slice(1)) en vez de pasar el índice: T(n) = T(n−1) + O(n). El espacio también es O(n), por los n marcos de pila vivos en el punto más profundo; un loop común lo resuelve en O(1). Un caso borde: con el arreglo vacío el caso base nunca se cumple, así que la recursión se pasa del final hasta desbordar la pila — hay que validar n === 0.',
+						snippet: `function f(arr, i, n) {
+  if (i === n - 1) return arr[i];        // caso base: último elemento
+  const suma = arr[i] + f(arr, i + 1, n); // una llamada recursiva por nivel
+  return i === 0 ? suma / n : suma;       // divide solo arriba de todo
+}
+
+f([1, 2, 3], 0, 3);
+// f(_, 2, 3) → 3
+// f(_, 1, 3) → 2 + 3 = 5
+// f(_, 0, 3) → (1 + 5) / 3 = 2   ← el promedio
+// n llamadas × O(1) cada una → O(n) de tiempo, O(n) de pila`,
+						topic: 'Algoritmos',
+						tags: ['Recursión', 'Big O', 'Complejidad', 'Traza'],
 					},
 				],
 			},
