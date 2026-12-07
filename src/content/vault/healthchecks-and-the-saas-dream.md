@@ -23,9 +23,11 @@ All of these numbers come from his own posts ([2018](https://blog.healthchecks.i
 | Aug 2018 | ~$700 MRR, "still a hobby project". The bulk of it went back into running costs |
 | Jan 2022 | Healthchecks.io becomes his only source of income (he still works on it part-time) |
 | Jul 2024 | 652 paying customers, $14,043 MRR |
-| Dec 2026 | 1,607 paying accounts, $32,600 MRR |
+| Dec 2026 | 1,607 paying accounts, $32,600 MRR (his About page, updated Dec 1) |
 
-That's about three years of basically breaking even, maybe bleeding a little. On [his MRR graph](https://blog.healthchecks.io/2024/07/running-one-man-saas-9-years-in/) the line barely leaves zero until 2019. After that it just keeps going up.
+That's about three years of basically breaking even, maybe bleeding a little. Here's his MRR graph from [the 2024 post](https://blog.healthchecks.io/2024/07/running-one-man-saas-9-years-in/). The line barely leaves zero until 2019, and after that it just keeps going up:
+
+![Healthchecks.io MRR graph from 2016 to mid-2024: almost flat near $0 until 2019, then a steady climb to just over $14,000, next to his note that it covers 652 paying customers and 14,043 USD MRR](../../assets/vault/healthchecks/mrr-2024.png)
 
 For a one-person business, that's exactly the thing we said we were aiming for.
 
@@ -35,13 +37,11 @@ His [October 2026 update](https://blog.healthchecks.io/2026/10/status-updates-oc
 
 It's signups, not revenue:
 
-> In September alone the number of registered users went from 112K to 143K. That's 27% growth in a single month!
+![Bar chart of Healthchecks.io signups per month, January 2025 to September 2026: under 2,000 a month through 2025, then climbing from April 2026 to about 31,000 in September. His text above it: registered users went from 112K to 143K in September alone, 27% growth in one month. Below it: "What changed? I'm … not sure. But it's intriguing."](../../assets/vault/healthchecks/signups-2026.png)
 
-And his explanation:
+The revenue is on his [About page](https://healthchecks.io/about/), and he publishes it openly: $32,600 MRR, about $390K a year. That's not a million a month, but for one person working out of a garden office it's still very good.
 
-> What changed? I'm … not sure. But it's intriguing.
-
-The revenue is on his About page, and he publishes it openly: $32,600 MRR, about $390K a year. That's not a million a month, but for one person working out of a garden office it's still very good.
+![The Open Data table on the Healthchecks.io About page, last updated December 1, 2026: 11 years in business, 259,000 free accounts, 131 open source and non-profit accounts, 1,607 paying accounts, 32,600 USD monthly recurring revenue, 830,000 checks, 173 million pings a day and 306,000 notifications a day](../../assets/vault/healthchecks/about-2026.png)
 
 ## What he chooses not to do
 
