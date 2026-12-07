@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Atkinson, 'Atkinson Hyperlegible', system-ui, sans-serif">
+	<defs>
+		<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+			<path d="M0 0L10 5L0 10z" fill="#8b949e"/>
+		</marker>
+	</defs>
+	<g stroke="#30363d" stroke-width="1.5" fill="#161b22">
+		<rect x="15" y="60" width="150" height="56" rx="10"/>
+		<rect x="195" y="60" width="150" height="56" rx="10"/>
+		<rect x="375" y="60" width="150" height="56" rx="10"/>
+		<rect x="15" y="200" width="150" height="56" rx="10"/>
+		<rect x="195" y="200" width="150" height="56" rx="10"/>
+		<rect x="555" y="200" width="150" height="56" rx="10"/>
+	</g>
+	<g stroke="#6d9fff" stroke-width="2" fill="rgba(109,159,255,0.14)">
+		<rect x="555" y="60" width="150" height="56" rx="10"/>
+		<rect x="375" y="200" width="150" height="56" rx="10"/>
+	</g>
+	<g text-anchor="middle" font-size="15" fill="#e6edf3">
+		<text x="90" y="84">Ticket</text>
+		<text x="270" y="84">Ready check</text>
+		<text x="450" y="84">Context pack</text>
+		<text x="630" y="84">Sandbox</text>
+		<text x="630" y="224">Agent</text>
+		<text x="450" y="224">Gates</text>
+		<text x="270" y="224">Human review</text>
+		<text x="90" y="224">PR</text>
+	</g>
+	<g text-anchor="middle" font-size="12" fill="#8b949e">
+		<text x="90" y="103">Slack, Jira, Linear</text>
+		<text x="270" y="103">enough context?</text>
+		<text x="450" y="103">code, PRs, docs</text>
+		<text x="630" y="103">boots in one command</text>
+		<text x="630" y="243">any model</text>
+		<text x="450" y="243">types, lint, tests</text>
+		<text x="270" y="243">you or the client</text>
+		<text x="90" y="243">ready to merge</text>
+	</g>
+	<g stroke="#8b949e" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+		<line x1="165" y1="88" x2="195" y2="88"/>
+		<line x1="345" y1="88" x2="375" y2="88"/>
+		<line x1="525" y1="88" x2="555" y2="88"/>
+		<line x1="630" y1="116" x2="630" y2="200"/>
+		<line x1="555" y1="228" x2="525" y2="228"/>
+		<line x1="375" y1="228" x2="345" y2="228"/>
+		<line x1="195" y1="228" x2="165" y2="228"/>
+		<path d="M245 60 C245 24, 295 24, 295 60" stroke-dasharray="4 3"/>
+		<path d="M450 256 C450 302, 630 302, 630 256" stroke-dasharray="4 3"/>
+	</g>
+	<g text-anchor="middle" font-size="12" fill="#8b949e">
+		<text x="270" y="18">too vague: ask in the thread</text>
+		<text x="540" y="318">fails: back to the agent</text>
+	</g>
+	<rect x="15" y="334" width="14" height="14" rx="3" fill="rgba(109,159,255,0.14)" stroke="#6d9fff" stroke-width="2"/>
+	<text x="38" y="346" font-size="13" fill="#c9d1d9">Usually missing from the repo. This is the part I'd build.</text>
+</svg>
