@@ -89,7 +89,7 @@ export const milestones: Milestone[] = [
 	{
 		date: '2025-07',
 		until: 'present',
-		title: { en: 'Agentic AI Engineer at PostReminder', es: 'Agentic AI Engineer en PostReminder' },
+		title: { en: 'Full-Stack Engineer at PostReminder', es: 'Ingeniero Full-Stack en PostReminder' },
 		body: {
 			en: 'Remote, for a San Francisco company. Moved a legacy PHP product onto a Next.js monorepo and built the team’s agentic development workflow.',
 			es: 'Remoto, para una empresa de San Francisco. Migré un producto PHP heredado a un monorepo Next.js y armé el flujo de desarrollo agéntico del equipo.',
@@ -97,11 +97,11 @@ export const milestones: Milestone[] = [
 	},
 	{
 		date: '2026-06',
-		until: '2026-10',
+		until: 'present',
 		title: { en: 'SDET at FloQast', es: 'SDET en FloQast' },
 		body: {
-			en: 'Remote contract on the Close QE team. Built the data seeder that lets 1,000+ end-to-end tests run against a live environment.',
-			es: 'Contrato remoto en el equipo de Close QE. Construí el seeder de datos que permite correr más de 1.000 tests end-to-end contra un entorno real.',
+			en: 'Remote contract. Built the data seeder that lets 1,000+ end-to-end tests run against a live environment.',
+			es: 'Contrato remoto. Construí el seeder de datos que permite correr más de 1.000 tests end-to-end contra un entorno real.',
 		},
 	},
 	// Goals.

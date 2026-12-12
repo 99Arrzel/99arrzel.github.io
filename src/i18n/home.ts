@@ -48,9 +48,9 @@ export const home: Record<Lang, HomeCopy> = {
 		metaDescription:
 			'Full-stack engineer for US SaaS teams: Stripe billing, legacy PHP to Next.js migrations, AWS pipelines and agentic AI workflows. Based in Buenos Aires.',
 		eyebrow: 'Andrés Carrillo · Buenos Aires',
-		title: 'Full-stack engineer for US SaaS teams.',
+		title: 'Full-Stack Engineer · Next.js / TypeScript / AWS',
 		lede: 'I ship production SaaS end to end: Stripe billing, legacy PHP → Next.js migrations, AWS pipelines. I also built the agentic AI workflow that took me from ~18 to ~100 merged PRs a month.',
-		availability: 'Open to contract & full-time work · remote, overlapping US hours',
+		availability: 'Remote · full overlap with US Eastern',
 		proof: [
 			{ value: '3+ yrs', label: 'shipping production web apps end to end' },
 			{ value: '770', label: 'pull requests merged at PostReminder since July 2025' },
@@ -63,7 +63,7 @@ export const home: Record<Lang, HomeCopy> = {
 		cases: [
 			{
 				org: 'PostReminder',
-				role: 'Agentic AI Engineer · contract',
+				role: 'Full-Stack Engineer · contract',
 				when: 'Jul 2025 – present · Remote, San Francisco',
 				title: 'Moved a legacy PHP product onto Next.js, and built the agentic workflow the team ships with',
 				points: [
@@ -75,8 +75,8 @@ export const home: Record<Lang, HomeCopy> = {
 			},
 			{
 				org: 'FloQast',
-				role: 'SDET · contract · Close QE team',
-				when: 'Jun – Oct 2026 · Remote',
+				role: 'SDET · contract',
+				when: 'Jun 2026 – present · Remote',
 				title: 'Made 1,000+ end-to-end tests runnable against a live environment',
 				points: [
 					'Built a declarative database seeder from a JSON spec, deriving its collections and shapes from the existing codebase.',
@@ -216,9 +216,9 @@ export const home: Record<Lang, HomeCopy> = {
 		metaDescription:
 			'Ingeniero full-stack para equipos SaaS de EE. UU.: cobros con Stripe, migraciones de PHP a Next.js, pipelines en AWS y flujos de IA agéntica. Desde Buenos Aires.',
 		eyebrow: 'Andrés Carrillo · Buenos Aires',
-		title: 'Ingeniero full-stack para equipos SaaS de EE. UU.',
+		title: 'Ingeniero Full-Stack · Next.js / TypeScript / AWS',
 		lede: 'Lanzo SaaS en producción de punta a punta: cobros con Stripe, migraciones de PHP heredado a Next.js, pipelines en AWS. También armé el flujo de IA agéntica que me llevó de ~18 a ~100 PRs mergeados por mes.',
-		availability: 'Abierto a contrato y jornada completa · remoto, en horario de EE. UU.',
+		availability: 'Remoto · superposición total con el horario del Este de EE. UU.',
 		proof: [
 			{ value: '3+ años', label: 'lanzando aplicaciones web en producción de punta a punta' },
 			{ value: '770', label: 'pull requests mergeados en PostReminder desde julio de 2025' },
@@ -231,7 +231,7 @@ export const home: Record<Lang, HomeCopy> = {
 		cases: [
 			{
 				org: 'PostReminder',
-				role: 'Agentic AI Engineer · contrato',
+				role: 'Ingeniero Full-Stack · contrato',
 				when: 'jul 2025 – presente · Remoto, San Francisco',
 				title: 'Llevé un producto PHP heredado a Next.js, y armé el flujo agéntico con el que entrega el equipo',
 				points: [
@@ -243,8 +243,8 @@ export const home: Record<Lang, HomeCopy> = {
 			},
 			{
 				org: 'FloQast',
-				role: 'SDET · contrato · equipo Close QE',
-				when: 'jun – oct 2026 · Remoto',
+				role: 'SDET · contrato',
+				when: 'jun 2026 – presente · Remoto',
 				title: 'Hice que más de 1.000 pruebas end-to-end corrieran contra un entorno real',
 				points: [
 					'Construí un seeder declarativo de base de datos a partir de una especificación JSON, derivando colecciones y formas del código existente.',

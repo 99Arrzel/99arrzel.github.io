@@ -2,7 +2,6 @@
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
-import LifeInWeeks from '../LifeInWeeks.astro';
 import { SITE_TITLE } from '../../consts';
 import { home } from '../../i18n/home';
 import { localizePath, type Lang } from '../../i18n';
@@ -19,42 +18,6 @@ const cvHref = localizePath('/resume', lang);
 // One address to keep current: the CV's.
 const email = parseResume(DEFAULT_CV).profile.email;
 
-// Sad LATAM memes for the wall. Everything is a muted looping MP4 except the one
-// Tenor clip, which only exists as a GIF: Giphy's MP4 rendition of a clip is
-// about a seventh the size of its GIF. `w`/`h` reserve each tile's box before
-// anything loads, so the columns don't reshuffle as clips arrive and the page
-// script can tell which tiles are actually on screen. The names are the memes'
-// own and are documentation only; the wall is decorative and hidden from
-// assistive tech.
-const giphy = (id: string) => `https://media.giphy.com/media/${id}/giphy.mp4`;
-const wallTiles = [
-	{ name: 'Cooper crying (Interstellar)', src: giphy('l3vR4CdLInXOhr3rO'), w: 480, h: 270 },
-	{ name: 'El Chavo llorando', src: giphy('3o6nUZ2uG6JKaUL5xC'), w: 480, h: 270 },
-	{ name: 'Spider-Man depression', src: giphy('XeSUAqI8uGTxL145ut'), w: 480, h: 202 },
-	{ name: 'Pablo Escobar esperando', src: giphy('xIdtUuXvkhn4NlJ4Uf'), w: 480, h: 480 },
-	{ name: 'Walter White', src: giphy('l0HU8V1CHKTUFtuFO'), w: 480, h: 270 },
-	{ name: 'Joker crying hysterically', src: 'https://media.tenor.com/-vpfZLAXAwkAAAAM/crying-hysterically-crying-meme.gif', w: 220, h: 392 },
-	{ name: 'BoJack', src: giphy('xT9DPwaYSIlFMqQBYA'), w: 480, h: 288 },
-	{ name: 'Don Ramón triste', src: giphy('Md0hqYn50MoklMF10F'), w: 450, h: 450 },
-	{ name: 'Inside Out Sadness', src: giphy('avvZ3Y5ucf09a'), w: 480, h: 270 },
-	{ name: 'Sad Kermit', src: giphy('AhLswQtOFWP2MFPqYn'), w: 480, h: 270 },
-	{ name: 'Thanos impossible', src: '/masonry/thanos-impossible.mp4', w: 480, h: 280 },
-	{ name: 'Pedro Pascal triste', src: giphy('EOEtX31UeW98gFHiok'), w: 480, h: 480 },
-	{ name: 'Sad Frodo', src: giphy('TaMtN8VaLu4wM'), w: 480, h: 208 },
-	{ name: 'Sad SpongeBob', src: giphy('ISOckXUybVfQ4'), w: 480, h: 324 },
-	{ name: 'Squidward window', src: giphy('8T1CY9YYb9JsrrVVzn'), w: 480, h: 320 },
-	{ name: 'Crying Jordan', src: giphy('3o6EhNnoVpx2LbfVnO'), w: 320, h: 320 },
-	{ name: 'Joker tercermundista', src: '/masonry/locura-tik-tok-joker-tercermundista.mp4', w: 480, h: 480 },
-	{ name: 'Sad Detective Pikachu', src: giphy('SHP92Zpivx9Pfr1geG'), w: 480, h: 480 },
-	{ name: 'Sad Keanu', src: giphy('IdYUzn025MwLJnEKLV'), w: 480, h: 480 },
-	{ name: 'Sad Pepe the Frog', src: giphy('wA7JI5LRuqbIQYck3N'), w: 480, h: 302 },
-	{ name: 'Sad Bart Simpson', src: giphy('AzAa23iNkA5I6jQKmG'), w: 382, h: 382 },
-	{ name: 'Michael Scott NOOO', src: giphy('xTEnPv5x4FCBpHgAas'), w: 480, h: 270 },
-	{ name: 'Papu XD', src: '/masonry/papu-xd.mp4', w: 480, h: 542 },
-	{ name: 'SDLG papu', src: '/masonry/sdlg-papu.mp4', w: 480, h: 360 },
-	{ name: 'Social credit SpongeBob', src: '/masonry/social-credit-sad-spongebob.mp4', w: 480, h: 268 },
-	{ name: 'Kobayashi Dragon Maid', src: '/masonry/spongebob-kobayashi-dragon-maid.mp4', w: 480, h: 270 },
-];
 
 // Who this site is about, for search engines.
 const person = {
@@ -171,108 +134,8 @@ const person = {
 				</div>
 			</section>
 
-			<section class="fun" aria-labelledby="fun-title">
-				<h2 id="fun-title">{c.funTitle}</h2>
-				<p class="section-intro">{c.funIntro}</p>
-			</section>
-
-			<section class="wall" aria-label={c.wallAria}>
-				<div class="wall-masonry" aria-hidden="true">
-					{wallTiles.map((tile, i) => (
-						<div class="tile" style={`--seed: ${i}; aspect-ratio: ${tile.w} / ${tile.h};`}>
-							{tile.src.endsWith('.mp4') ? (
-								<video data-src={tile.src} loop muted playsinline preload="none"></video>
-							) : (
-								<img src={tile.src} alt="" loading="lazy" decoding="async" />
-							)}
-						</div>
-					))}
-				</div>
-				<div class="wall-content">
-					<div class="panel">
-						<section class="countdown" aria-label={c.countdownAria}>
-							<p class="countdown-label">{c.countdownLabel}</p>
-							<div class="countdown-grid" id="countdown">
-								<div class="unit"><span class="num" data-unit="months">--</span><span class="lbl">{c.units.months}</span></div>
-								<div class="unit"><span class="num" data-unit="days">--</span><span class="lbl">{c.units.days}</span></div>
-								<div class="unit"><span class="num" data-unit="hours">--</span><span class="lbl">{c.units.hours}</span></div>
-								<div class="unit"><span class="num" data-unit="minutes">--</span><span class="lbl">{c.units.minutes}</span></div>
-								<div class="unit"><span class="num" data-unit="seconds">--</span><span class="lbl">{c.units.seconds}</span></div>
-							</div>
-							<p class="countdown-foot">{c.countdownFoot}</p>
-						</section>
-					</div>
-				</div>
-			</section>
-
-			<LifeInWeeks lang={lang} />
 		</main>
 		<Footer />
-		<script is:inline>
-			(function () {
-				const root = document.getElementById('countdown');
-				if (!root) return;
-				const fields = {
-					months: root.querySelector('[data-unit="months"]'),
-					days: root.querySelector('[data-unit="days"]'),
-					hours: root.querySelector('[data-unit="hours"]'),
-					minutes: root.querySelector('[data-unit="minutes"]'),
-					seconds: root.querySelector('[data-unit="seconds"]'),
-				};
-				const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
-				function tick() {
-					const now = new Date();
-					const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
-					let years = target.getFullYear() - now.getFullYear();
-					let months = target.getMonth() - now.getMonth();
-					let days = target.getDate() - now.getDate();
-					let hours = target.getHours() - now.getHours();
-					let minutes = target.getMinutes() - now.getMinutes();
-					let seconds = target.getSeconds() - now.getSeconds();
-					if (seconds < 0) { seconds += 60; minutes--; }
-					if (minutes < 0) { minutes += 60; hours--; }
-					if (hours < 0) { hours += 24; days--; }
-					if (days < 0) {
-						const prevMonth = new Date(target.getFullYear(), target.getMonth(), 0);
-						days += prevMonth.getDate();
-						months--;
-					}
-					if (months < 0) { months += 12; years--; }
-					const totalMonths = Math.max(0, years * 12 + months);
-					fields.months.textContent = pad(totalMonths);
-					fields.days.textContent = pad(days);
-					fields.hours.textContent = pad(hours);
-					fields.minutes.textContent = pad(minutes);
-					fields.seconds.textContent = pad(seconds);
-				}
-				tick();
-				setInterval(tick, 1000);
-			})();
-			// The wall: fetch a clip only once its tile is really on screen, and
-			// stop decoding it when it isn't. Tiles below the wall's bottom edge
-			// are clipped away and never intersect, so they never download; and
-			// a visitor who never scrolls down to the memes never fetches one.
-			(function () {
-				const clips = document.querySelectorAll('.wall-masonry video');
-				// With reduced motion the clip still loads, but stays on its first
-				// frame: the fragment makes Safari paint one without playing.
-				const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-				const io = new IntersectionObserver((entries) => {
-					for (const { target: clip, isIntersecting } of entries) {
-						if (!isIntersecting) {
-							clip.pause();
-							continue;
-						}
-						if (!clip.src) {
-							clip.preload = 'auto';
-							clip.src = clip.dataset.src + (still ? '#t=0.001' : '');
-						}
-						if (!still) clip.play().catch(() => {});
-					}
-				});
-				clips.forEach((clip) => io.observe(clip));
-			})();
-		</script>
 	</body>
 </html>
 
@@ -502,152 +365,6 @@ const person = {
 		color: var(--text);
 	}
 
-	/* ===== Off the clock: the meme wall, the countdown, the life grid ===== */
-	.fun {
-		padding-top: 2.5em;
-		border-top: 1px dashed var(--border);
-	}
-	.fun .section-intro {
-		margin: 0;
-	}
-	.wall {
-		position: relative;
-		height: min(90vh, 900px);
-		height: min(90svh, 900px);
-		/* Full-bleed out of the 720px column. */
-		width: 100vw;
-		margin: 1.5em calc(50% - 50vw) 3em;
-		padding: 0;
-		overflow: hidden;
-		isolation: isolate;
-		background: #0a0a10;
-	}
-	/* Two jobs in one layer between the memes and the panel: pull the eye to
-	   the middle, and melt both edges of the wall into the page so it starts
-	   and ends in a fade rather than a hard line. */
-	.wall::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: 1;
-		pointer-events: none;
-		background:
-			radial-gradient(ellipse 60% 55% at 50% 50%, rgba(8, 10, 14, 0.5), transparent 75%),
-			linear-gradient(
-				to bottom,
-				var(--bg) 0,
-				rgba(13, 17, 23, 0.6) 10%,
-				transparent 24%,
-				transparent 70%,
-				rgba(13, 17, 23, 0.85) 88%,
-				var(--bg) 100%
-			);
-	}
-	.wall-masonry {
-		column-count: 4;
-		column-gap: 0.4em;
-		padding: 0.4em;
-	}
-	.wall-masonry .tile {
-		break-inside: avoid;
-		margin-bottom: 0.5em;
-		border-radius: 10px;
-		overflow: hidden;
-		position: relative;
-		background: hsl(calc(var(--seed, 0) * 47deg + 220deg) 14% 12%);
-	}
-	/* The tile's box comes from its inline aspect-ratio; the clip fills it.
-	   Clips sit back a little so the panel reads first; the one under the
-	   cursor comes forward. */
-	.wall-masonry .tile img,
-	.wall-masonry .tile video {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		display: block;
-		border-radius: 0;
-		opacity: 0.7;
-		transition: opacity 0.3s ease;
-	}
-	.wall-masonry .tile:hover img,
-	.wall-masonry .tile:hover video {
-		opacity: 1;
-	}
-	.wall-content {
-		position: absolute;
-		inset: 0;
-		z-index: 2;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 1em;
-		pointer-events: none;
-	}
-	.panel {
-		pointer-events: auto;
-		width: 100%;
-		max-width: 660px;
-		padding: 1.5em 1.75em 1.15em;
-		text-align: center;
-		border: 1px solid rgba(255, 255, 255, 0.12);
-		border-radius: 22px;
-		background: linear-gradient(180deg, rgba(20, 24, 33, 0.7), rgba(10, 12, 18, 0.8));
-		backdrop-filter: blur(18px) saturate(150%);
-		-webkit-backdrop-filter: blur(18px) saturate(150%);
-		box-shadow:
-			0 30px 80px rgba(0, 0, 0, 0.55),
-			inset 0 1px 0 rgba(255, 255, 255, 0.08);
-	}
-	.countdown-label {
-		margin: 0 0 1em;
-		font-family: var(--mono);
-		font-size: 0.68em;
-		text-transform: uppercase;
-		letter-spacing: 0.24em;
-		color: rgba(255, 255, 255, 0.55);
-	}
-	.countdown-grid {
-		display: grid;
-		grid-template-columns: repeat(5, 1fr);
-	}
-	.countdown .unit {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		padding: 0.25em;
-	}
-	.countdown .unit + .unit {
-		border-left: 1px solid rgba(255, 255, 255, 0.1);
-	}
-	.countdown .num {
-		font-family: var(--mono);
-		font-size: clamp(1.9em, 6vw, 3em);
-		font-weight: 600;
-		color: #fff;
-		line-height: 1;
-		letter-spacing: -0.02em;
-		font-variant-numeric: tabular-nums;
-	}
-	.countdown .lbl {
-		margin-top: 0.7em;
-		font-family: var(--mono);
-		font-size: 0.6em;
-		text-transform: uppercase;
-		letter-spacing: 0.14em;
-		color: rgba(255, 255, 255, 0.5);
-	}
-	.countdown-foot {
-		margin: 1.1em 0 0;
-		font-size: 0.85em;
-		font-style: italic;
-		color: rgba(255, 255, 255, 0.55);
-	}
-	@media (min-width: 1600px) {
-		.wall-masonry { column-count: 5; }
-	}
-	@media (max-width: 1024px) {
-		.wall-masonry { column-count: 3; }
-	}
 	@media (max-width: 720px) {
 		.hero {
 			padding-top: 1em;
@@ -684,18 +401,5 @@ const person = {
 		.cta h2 {
 			font-size: 1.7em;
 		}
-		.wall {
-			height: 80vh;
-			height: 80svh;
-		}
-	}
-	@media (max-width: 640px) {
-		.wall-masonry { column-count: 2; }
-		.panel { padding: 1.25em 1em 1em; border-radius: 18px; }
-		.countdown .num { font-size: clamp(1.4em, 7.5vw, 2em); }
-		/* Spanish unit names ("segundos", "minutos") are longer than the English
-		   ones and were wrapping inside their column; drop the tracking and let
-		   them shrink a touch further so all five stay on one line. */
-		.countdown .lbl { font-size: 0.5em; letter-spacing: 0.02em; }
 	}
 </style>
